@@ -1,5 +1,9 @@
 import { expect, test } from "vitest";
-import { newUserSchema, shareTargetSchema } from "./users";
+import {
+  newUserSchema,
+  shareTargetSchema,
+  shareTargetsSchema,
+} from "./users";
 
 test("new user profile trims its name and accepts an optional description", () => {
   expect(newUserSchema.parse({ name: "  Maya Lin ", description: "Product design" })).toEqual({
@@ -18,4 +22,6 @@ test("share targets accept both seeded text IDs and generated profile IDs", () =
   expect(shareTargetSchema.safeParse("ben").success).toBe(true);
   expect(shareTargetSchema.safeParse("2ef55f7a-11fc-413c-87d1-1f12f806691b").success).toBe(true);
   expect(shareTargetSchema.safeParse("").success).toBe(false);
+  expect(shareTargetsSchema.parse(["ben", "2ef55f7a-11fc-413c-87d1-1f12f806691b"])).toHaveLength(2);
+  expect(shareTargetsSchema.safeParse([]).success).toBe(false);
 });

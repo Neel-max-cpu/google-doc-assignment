@@ -1,17 +1,93 @@
-# Doc editor
+# Folio - collaborative documents
 
-## Run
-1. Create a free Postgres database on Neon.
-2. `cp .env.example .env` and fill in both values.
-3. `npm install && npm run db:push && npm run db:seed && npm run dev`
-4. `npm test` runs the access test.
+Folio is a lightweight document workspace for creating, editing, importing, and sharing team documents. This is a focused product slice, not production identity or real-time collaboration software.
 
-The seeded profiles are Asha, Ben, and Chen. You can also create a profile directly from the login screen. This demo uses profile selection rather than passwords, so it is for evaluation only and is not production authentication.
+## What works
 
-New profiles have a generated ID, a required display name, and an optional 160-character description. Owners can share documents with any profile in the workspace; shared users can edit the document.
+- Create, rename, and edit documents in the browser with bold, italic, underline, headings, lists, and selectable text sizes.
+- Autosave document content as Tiptap JSON in PostgreSQL and reopen it later.
+- Import `.txt`, `.md`, and `.docx` files up to 2 MB. Each import creates a new editable document.
+- Create workspace profiles in the UI. A profile has a display name, generated ID, and optional description.
+- Owners can search for and share with multiple profiles, and revoke access for an individual collaborator.
+- Shared collaborators can edit and rename a document.
 
-## Scope
-- Import: .txt, .md, .docx, up to 2 MB.
-- Owner can share; shared users can edit and rename.
-- Autosave; simultaneous edits are last-write-wins.
-- Not built: real-time collaboration, unshare, delete, roles.
+## Local setup
+
+### Requirements
+
+- Node.js 20.9 or newer
+- npm
+- A PostgreSQL database. A free Neon Postgres project works with the included serverless driver.
+
+### Configure and run
+
+1. Install dependencies:
+
+   ```sh
+   npm install
+   ```
+
+2. Copy `.env.example` to `.env` (PowerShell: `Copy-Item .env.example .env`) and set:
+
+   ```env
+   DATABASE_URL=postgresql://...
+   SESSION_SECRET=replace-with-a-long-random-secret
+   ```
+
+   Use a private database URL and a unique session secret.
+
+   Secret key can be created by -
+   ```
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```   
+
+
+3. Apply the schema and add the optional demo profiles:
+
+   ```sh
+   npm run db:push
+   npm run db:seed
+   ```
+
+   Seeding is optional; the first user can instead create a profile from the login screen.
+
+4. Start the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000).
+
+The seeded demo profiles are Asha, Ben, and Chen. Login is profile selection without a password, so this demo authentication is **not suitable for production**.
+
+## Validation
+
+```sh
+npm test
+npm run build
+```
+
+The Vitest suite checks document access rules and profile/share-target validation. Server actions also validate input and check document ownership/access before saving, sharing, or revoking access. File imports enforce the supported extensions and 2 MB limit and report unreadable files in the UI.
+
+## Deployment
+
+The app is designed for Vercel with a PostgreSQL database such as Neon:
+
+1. Import the source repository into Vercel.
+2. Add `DATABASE_URL` and a private `SESSION_SECRET` in the deployment environment.
+3. Apply the Drizzle schema to the production database with `npm run db:push`.
+4. Deploy and verify profile creation, document editing, and sharing on the deployed URL.
+
+**Live product URL:** todo
+
+## Engineering notes
+
+- [Architecture note](./ARCHITECTURE.md)
+- [AI workflow note](./AI_WORKFLOW.md)
+- [Submission inventory and remaining deliverables](./SUBMISSION.md)
+- [Walkthrough video URL](./WALKTHROUGH_URL.txt)
+
+## Intentional scope cuts
+
+There is no password-based authentication, role-based sharing, delete flow, or real-time co-editing. Autosave is debounced; simultaneous edits are last-write-wins. See the architecture note for the tradeoffs and the next improvements.

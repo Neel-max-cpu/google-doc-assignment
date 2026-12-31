@@ -6,3 +6,4 @@ export const newUserSchema = z.object({
 });
 
 export const shareTargetSchema = z.string().trim().min(1).max(255);
+export const shareTargetsSchema = z.array(shareTargetSchema).min(1).max(100);

@@ -1,5 +1,5 @@
 "use server";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -8,7 +8,7 @@ import { db } from "../lib/db";
 import { documents, shares, users } from "../lib/schema";
 import { requireUser, setUser } from "../lib/session";
 import { getDoc } from "../lib/docs";
-import { newUserSchema, shareTargetSchema } from "../lib/users";
+import { newUserSchema, shareTargetSchema, shareTargetsSchema } from "../lib/users";
 
 export async function login(form: FormData) {
   const parsed = z.string().min(1).safeParse(form.get("user"));
@@ -76,20 +76,34 @@ export async function saveDoc(id: string, patch: unknown) {
 }
 export async function shareDoc(id: string, form: FormData) {
   const user = await requireUser();
-  const parsed = shareTargetSchema.safeParse(form.get("user"));
+  const parsed = shareTargetsSchema.safeParse(form.getAll("users"));
   if (!parsed.success) throw new Error("Choose a valid user to share with");
-  const target = parsed.data;
+  const targets = [...new Set(parsed.data)];
+  if (targets.includes(user)) throw new Error("You cannot share a document with yourself");
   const doc = await getDoc(id, user);
-  if (!doc || doc.ownerId !== user || target === user)
+  if (!doc || doc.ownerId !== user)
     throw new Error("Only the owner can share");
-  const [targetProfile] = await db
+  const matchingProfiles = await db
     .select({ id: users.id })
     .from(users)
-    .where(eq(users.id, target));
-  if (!targetProfile) throw new Error("That profile is no longer available");
+    .where(inArray(users.id, targets));
+  if (matchingProfiles.length !== targets.length)
+    throw new Error("One or more selected profiles are no longer available");
   await db
     .insert(shares)
-    .values({ documentId: id, userId: target })
+    .values(targets.map((target) => ({ documentId: id, userId: target })))
     .onConflictDoNothing();
+  revalidatePath(`/docs/${id}`);
+}
+
+export async function unshareDoc(id: string, targetId: string, _form: FormData) {
+  const user = await requireUser();
+  const target = shareTargetSchema.safeParse(targetId);
+  const doc = await getDoc(id, user);
+  if (!target.success || !doc || doc.ownerId !== user || target.data === user)
+    throw new Error("Only the owner can remove a collaborator");
+  await db
+    .delete(shares)
+    .where(and(eq(shares.documentId, id), eq(shares.userId, target.data)));
   revalidatePath(`/docs/${id}`);
 }

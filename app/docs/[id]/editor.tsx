@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { saveDoc } from "../../actions";
+import fontSize from "../../../lib/font-size";
 
 export default function Editor({
   id,
@@ -33,7 +34,7 @@ export default function Editor({
     }, 800);
   }
   const editor = useEditor({
-    extensions: [StarterKit],
+    extensions: [StarterKit, fontSize],
     content,
     immediatelyRender: false,
     shouldRerenderOnTransaction: true,
@@ -50,6 +51,8 @@ export default function Editor({
     ["Bullets", "bulletList", () => c().toggleBulletList().run()],
     ["Numbers", "orderedList", () => c().toggleOrderedList().run()],
   ] as const;
+  const selectedSize = editor.getAttributes("fontSize").size;
+  const sizeValue = selectedSize ? String(selectedSize) : "15";
   return (
     <div className="overflow-hidden rounded-xl border border-[#ecdfd7] bg-white shadow-[0_12px_42px_-30px_rgba(87,48,25,0.28)]">
       <div className="border-b border-[#eee2dc] bg-[#fffdfb] px-4 py-3 sm:px-6">
@@ -64,6 +67,23 @@ export default function Editor({
         />
       </div>
       <div className="flex flex-wrap items-center gap-1.5 border-b border-[#eee2dc] bg-[#fffaf7] px-3 py-2.5 sm:px-5">
+        <label className="sr-only" htmlFor="text-size">Text size</label>
+        <select
+          id="text-size"
+          aria-label="Text size"
+          value={sizeValue}
+          onChange={(event) => {
+            const size = event.currentTarget.value;
+            if (size === "default") c().unsetMark("fontSize").run();
+            else c().setMark("fontSize", { size: Number(size) }).run();
+          }}
+          className="toolbar-size-select"
+        >
+          <option value="default">Default</option>
+          {[8, 9, 10, 11, 12, 14, 15, 16, 18, 20, 24, 28, 32, 36, 48, 60, 72].map((size) => (
+            <option key={size} value={size}>{size}</option>
+          ))}
+        </select>
         {tools.map(([label, activeKey, run]) => {
           const active =
             activeKey === "heading1"
