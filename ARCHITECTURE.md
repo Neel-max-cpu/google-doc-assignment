@@ -25,4 +25,4 @@ Depth in the core document and sharing flows was prioritized over production aut
 
 ## Deployment
 
-The intended path is Vercel plus PostgreSQL (for example, Neon). The source is configured for that stack, but a live deployment URL is still pending and must be added before external review.
+The deployment uses Vercel plus PostgreSQL (for example, Neon). The reviewer-facing URL is listed in the README. Configure `DATABASE_URL` and `SESSION_SECRET` in the deployment environment and apply the Drizzle schema to the production database.

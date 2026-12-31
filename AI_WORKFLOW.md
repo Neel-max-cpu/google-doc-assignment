@@ -2,11 +2,11 @@
 
 ## Tool used
 
-GitHub Copilot via Copilot SDK in VS Code was used during this implementation session.
+GitHub Copilot via Copilot SDK in VS Code was used for implementation. Snitch.ai was used to explore page-design mockups.
 
 ## Where it helped
 
-Copilot helped trace the existing Next.js, Tiptap, and Drizzle flows and accelerate focused changes across profile creation, document sharing, import UI, editor formatting, and the shadcn combobox integration. It also helped draft the setup and architecture documentation.
+Copilot helped trace the Next.js flows and accelerate focused changes across profile creation, document sharing, import UI, editor formatting, and the shadcn combobox integration. It also helped draft the setup and architecture documentation. Snitch.ai sped up visual exploration; its mockups were used as references rather than copied as implementation.
 
 ## Output reviewed or changed
 
@@ -17,4 +17,4 @@ Copilot helped trace the existing Next.js, Tiptap, and Drizzle flows and acceler
 
 ## Verification
 
-`npm test` and `npm run build` passed after the latest application changes. The test suite covers access rules and input validation. UX changes were iterated against the screenshots supplied with the task; there is no automated browser visual-regression or end-to-end suite in this project. A final smoke test against the deployed URL remains pending deployment.
+`npm test` and `npm run build` passed after the latest application changes. The test suite covers access rules and input validation. UX changes were iterated against the screenshots supplied with the task; there is no automated browser visual-regression or end-to-end suite in this project. The live URL is documented, but its availability could not be verified from this environment because the host lookup failed.

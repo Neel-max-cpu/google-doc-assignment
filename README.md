@@ -34,13 +34,13 @@ Folio is a lightweight document workspace for creating, editing, importing, and 
    SESSION_SECRET=replace-with-a-long-random-secret
    ```
 
-   Use a private database URL and a unique session secret.
+   Use a private database URL and a unique session secret. Keep `.env` out of source control.
 
-   Secret key can be created by -
-   ```
+   Generate a session secret with:
+
+   ```sh
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   ```   
-
+   ```
 
 3. Apply the schema and add the optional demo profiles:
 
@@ -79,14 +79,20 @@ The app is designed for Vercel with a PostgreSQL database such as Neon:
 3. Apply the Drizzle schema to the production database with `npm run db:push`.
 4. Deploy and verify profile creation, document editing, and sharing on the deployed URL.
 
-**Live product URL:** todo
+**Live product URL:** [Folio](https://doc-folio-rho.vercel.app/)
+
+**Git Hub URL:** [GitHub](https://github.com/Neel-max-cpu/google-doc-assignment.git)
+
+**Submission folder:** [Google Drive](https://drive.google.com/drive/folders/1Y6gXa7QN8JyDXEw7pgtcedw2uFi5GfO6?usp=sharing)
+
+**Walkthrough video:** [Watch the project walkthrough](https://youtu.be/zbvmKbP8EGM)
 
 ## Engineering notes
 
 - [Architecture note](./ARCHITECTURE.md)
 - [AI workflow note](./AI_WORKFLOW.md)
-- [Submission inventory and remaining deliverables](./SUBMISSION.md)
-- [Walkthrough video URL](./WALKTHROUGH_URL.txt)
+- [Submission inventory](./SUBMISSION.md)
+- [Walkthrough video URL file](./WALKTHROUGH_URL.txt)
 
 ## Intentional scope cuts
 
