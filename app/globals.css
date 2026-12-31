@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #382820;
+  background: #fffaf7;
+}
+
+button, input, textarea, select { font: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+
+.workspace-frame {
+  min-height: 100vh;
+  width: 100%;
+  background: #fffaf7;
+}
+
+.brand-mark { @apply inline-flex items-center gap-2 text-base font-semibold tracking-tight text-[#3a261c]; }
+.brand-icon { @apply grid size-7 place-items-center rounded-md bg-[#8d3e0c] text-sm font-bold text-white; }
+.eyebrow { @apply flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#92796d]; }
+.eyebrow-dot { @apply size-1.5 rounded-full bg-[#a95625]; }
+.profile-choice { @apply flex w-full items-center gap-3 rounded-xl border border-[#ecdfd7] bg-white px-3 py-3 text-left transition hover:border-[#d3ad97] hover:bg-[#fdf9f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#99420d]; }
+.profile-avatar { @apply grid size-10 shrink-0 place-items-center rounded-full bg-[#f4e3d8] text-sm font-semibold text-[#91400e]; }
+.profile-avatar-small { @apply size-8 text-xs; }
+.avatar-stack { @apply flex -space-x-2; }
+.avatar-stack span { @apply grid size-7 place-items-center rounded-full border-2 border-[#fbf2eb] bg-[#c87343] text-[10px] font-semibold text-white; }
+.avatar-stack span:nth-child(2) { @apply bg-[#527b68]; }
+.avatar-stack span:nth-child(3) { @apply bg-[#536b83]; }
+
+.button-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#8d3e0c] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#713108] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#99420d]; }
+.button-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#e7d8ce] bg-white px-4 py-2.5 text-sm font-medium text-[#59463b] transition hover:border-[#cfac97] hover:bg-[#fdf9f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#99420d]; }
+.text-field { @apply mt-1.5 block w-full rounded-lg border border-[#e8d9cf] bg-white px-3 py-2.5 text-sm text-[#382820] outline-none transition placeholder:text-[#b4a39a] focus:border-[#a95625] focus:ring-2 focus:ring-[#a95625]/15; }
+.field-label { @apply block text-sm font-medium text-[#4c392e]; }
+.field-hint { @apply mt-1.5 block text-xs leading-5 text-[#958279]; }
+.section-title { @apply text-sm font-semibold text-[#49362b]; }
+.section-count { @apply text-xs text-[#9a877d]; }
+.document-row { @apply flex items-center gap-3 px-4 py-3.5 transition hover:bg-[#fdf9f6] sm:px-5; }
+.document-icon { @apply grid size-9 shrink-0 place-items-center rounded-lg bg-[#faeee7] text-sm font-semibold text-[#a95625]; }
+.document-icon-shared { @apply bg-[#e8f4ec] text-[#397452]; }
+
+.toolbar-button { @apply rounded-md border border-[#e7d8ce] bg-white px-2.5 py-1.5 text-xs font-medium text-[#59463b] transition hover:bg-[#fbf5f0] focus-visible:outline-2 focus-visible:outline-[#99420d]; }
+.toolbar-button-active { @apply border-[#d1a98e] bg-[#f8e9df] text-[#8d3e0c]; }
+.tiptap {
+  @apply min-h-[65vh] rounded-b-xl bg-white px-7 py-9 text-[15px] leading-7 text-[#382820] outline-none sm:px-14 sm:py-12;
+}
+.tiptap:focus { outline: none; }
+.tiptap h1 { @apply my-4 text-3xl font-semibold leading-tight tracking-tight; }
+.tiptap h2 { @apply my-3 text-2xl font-semibold leading-tight; }
+.tiptap h3 { @apply my-2 text-xl font-semibold; }
+.tiptap p { @apply my-3; }
+.tiptap ul { @apply my-3 list-disc pl-6; }
+.tiptap ol { @apply my-3 list-decimal pl-6; }
+.tiptap blockquote { @apply my-4 border-l-2 border-[#d6aa8e] pl-4 italic text-[#806f65]; }
+
